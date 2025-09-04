@@ -230,7 +230,7 @@ sudo nano /etc/kernel/cmdline.d/linux-tpm2.conf
 So now we map them by:
 
 ```sh
-luks.uuid=<UUID of LUKS container> luks.name=root root=UUID=<UUID of decrypted dm-crypt volume> rw
+luks.uuid=<UUID of LUKS container> root=UUID=<UUID of decrypted dm-crypt volume> rw
 ```
 
 In my case, like this (I also have some other flags like rootfstype etc): 
