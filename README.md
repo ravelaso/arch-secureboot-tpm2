@@ -253,7 +253,7 @@ We are secure, to now have always a default system boot, and one where we will w
 To enroll the TPM2 keys we can use this command, where `container` must be replaced where you have the container encrypted, you just saw in the last step, in my case is nvme0n1p2 so:
 
 ```bash
-sudo systemd-cryptenroll /dev/nvme0n1p2 --tpm2-device=auto
+sudo systemd-cryptenroll /dev/nvme0n1p2 --tpm2-device=auto --tpm2-pcrs=7+15
 ```
 
 This will ask you your passphrase to unlock and setup the tpm.
