@@ -272,6 +272,28 @@ sudo mkinitcpio -P
 If we reboot now we should be able to test the tpm2 and if that fails and hangs we can always come back to the default image where we enter the passphrase and we can keep troubleshooting...
 
 
+
+
+# Multiple device unlock
+
+If you have /home partition on a different device than root */*
+
+I did this without the cmdline file.
+
+You can create a /etc/crypttab.initramfs file:
+
+```bash
+root UUID=e3a1f2c7-7292-4d48-8443-0cd67bb484d6 none luks tpm2-device=auto
+home UUID=e2e91803-fe74-4560-baaa-1f69865d63b4 none luks tpm2-device=auto
+```
+After enabling the tpm2, this file will be loaded into initramfs when you perform
+
+```bash
+sudo mkinitcpio -P
+```
+
+
+
 This is a very quick guide, I will update further...
 
 
